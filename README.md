@@ -1,0 +1,3 @@
+Ill add a proper README later...
+
+A 2D pixel art platformer game of tag. Each round one person is 'it' and they must chase the others to tag them. The person who's in when the timer ends loses.
