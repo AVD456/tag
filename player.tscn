@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://lapj87msbk7"]
+
+[ext_resource type="Script" uid="uid://dhd1av3auy08g" path="res://player.gd" id="1_4flbx"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0v8rd"]
+radius = 4.0
+height = 16.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_t0iqh"]
+radius = 5.0
+height = 18.0
+
+[node name="Player" type="CharacterBody2D" unique_id=851851284]
+script = ExtResource("1_4flbx")
+
+[node name="CooldownText" type="Label" parent="." unique_id=1196814810]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1838943413]
+
+[node name="Shadow" type="LightOccluder2D" parent="Sprite" unique_id=1527602538]
+
+[node name="Hurtbox" type="CollisionShape2D" parent="." unique_id=1486378828]
+shape = SubResource("CapsuleShape2D_0v8rd")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1263760543]
+
+[node name="Hitbox_Collider" type="CollisionShape2D" parent="Hitbox" unique_id=1050060057]
+shape = SubResource("CapsuleShape2D_t0iqh")
+
+[node name="LeftWallchecker" type="RayCast2D" parent="." unique_id=272019360]
+target_position = Vector2(-6, 0)
+
+[node name="RightWallchecker" type="RayCast2D" parent="." unique_id=69506876]
+target_position = Vector2(6, 0)
