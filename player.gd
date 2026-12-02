@@ -1,12 +1,12 @@
 extends CharacterBody2D
 
 var speed : float = 150.0
-var acceleration : float = 1000.0
-var deceleration : float = 1500.0
-var air_resistance : float = 1000.0
+var acceleration : float = 7.5
+var deceleration : float = 10.0
+var air_resistance : float = 5.0
 
-var x_direction : float = 0
-var facing : int = 1
+var x_input : float = 0
+var direction : int = 1
 
 var max_extra_jumps : int = 1
 var extra_jumps : int = 1
@@ -57,6 +57,10 @@ var is_in : bool = false
 var can_tag : bool = false
 var was_in : bool = false
 
+
+const CONVEYOR_SPEED
+
+
 func _update_values():
 	jump_velocity = (2 * jump_peak / ascent_time) * -1
 	ascent_gravity = ((-2 * jump_peak) / (ascent_time * ascent_time)) * -1
@@ -84,15 +88,13 @@ func _physics_process(delta: float) -> void:
 	on_right_wall = RightWallchecker.is_colliding()
 	on_wall = on_left_wall or on_right_wall
 		
-	x_direction = Input.get_axis(left, right)
+	x_input = Input.get_axis(left, right)
+	velocity.x = lerp(velocity.x, x_input * speed, delta * (acceleration if x_input else (deceleration if on_floor else air_resistance)))
 	
-	if x_direction != 0:
-		facing = sign(int(x_direction))
-		velocity.x = move_toward(velocity.x, x_direction * speed, acceleration * delta)
-	else:
-		velocity.x = move_toward(velocity.x, 0.0, deceleration * delta)
+	if x_input:
+		direction = sign(int(x_input))
 		
-	Sprite.flip_h = false if facing == 1 else true
+	Sprite.flip_h = false if direction == 1 else true
 	
 	print(extra_jumps)
 	
@@ -110,7 +112,7 @@ func _physics_process(delta: float) -> void:
 	if on_floor:
 		extra_jumps = max_extra_jumps
 	else:
-		if (on_left_wall and x_direction < 0) or (on_right_wall and x_direction > 0):
+		if (on_left_wall and x_input < 0) or (on_right_wall and x_input > 0):
 			is_wall_sliding = true
 		elif not on_wall:
 			is_wall_sliding = false
@@ -120,7 +122,7 @@ func _physics_process(delta: float) -> void:
 			velocity.y = wall_jump_velocity.y
 			is_jumping = true
 	
-	if is_wall_sliding:
+	if is_wall_sliding: #make player unable to wallslide on ice
 		extra_jumps = max_extra_jumps
 		if velocity.y > wall_slide_speed:
 			velocity.y = wall_slide_speed
