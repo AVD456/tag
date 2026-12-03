@@ -9,8 +9,26 @@
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=577898912]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1691003506]
-position = Vector2(570.00006, 607)
-rotation = 3.0778732
+position = Vector2(646.00006, 633)
+rotation = 3.1353633
+scale = Vector2(-95.72268, 0.8749837)
+shape = SubResource("RectangleShape2D_xh1fs")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=1879690394]
+position = Vector2(643.00006, 3)
+rotation = 3.1353633
+scale = Vector2(-95.72268, 0.8749837)
+shape = SubResource("RectangleShape2D_xh1fs")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="StaticBody2D" unique_id=511114233]
+position = Vector2(-412.99982, 491)
+rotation = 3.1353633
+scale = Vector2(-95.72268, 0.8749837)
+shape = SubResource("RectangleShape2D_xh1fs")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="StaticBody2D" unique_id=2015721520]
+position = Vector2(-691, 252.00003)
+rotation = 3.1353633
 scale = Vector2(-95.72268, 0.8749837)
 shape = SubResource("RectangleShape2D_xh1fs")
 
@@ -28,3 +46,7 @@ shape = SubResource("RectangleShape2D_xh1fs")
 
 [node name="Player" parent="." unique_id=851851284 instance=ExtResource("1_ig7tw")]
 position = Vector2(642, 308)
+up = "u1"
+down = "d1"
+left = "l1"
+right = "r1"
