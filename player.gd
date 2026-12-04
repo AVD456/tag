@@ -4,7 +4,6 @@ extends CharacterBody2D
 #MAJOR ISSUE REMEMBER TO FIX FUTURE ME: the coyote jump eats the double jump so yeah
 
 
-
 var speed : float = 150.0
 var acceleration : float = 7.5
 var deceleration : float = 10.0
