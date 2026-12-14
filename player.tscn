@@ -10,7 +10,7 @@ height = 16.0
 radius = 5.0
 height = 18.0
 
-[node name="Player" type="CharacterBody2D" unique_id=851851284]
+[node name="Player" type="CharacterBody2D" unique_id=851851284 groups=["player"]]
 collision_mask = 7
 script = ExtResource("1_4flbx")
 
@@ -32,6 +32,8 @@ shape = SubResource("CapsuleShape2D_t0iqh")
 
 [node name="LeftWallchecker" type="RayCast2D" parent="." unique_id=272019360]
 target_position = Vector2(-6, 0)
+collision_mask = 6
 
 [node name="RightWallchecker" type="RayCast2D" parent="." unique_id=69506876]
 target_position = Vector2(6, 0)
+collision_mask = 6

@@ -86,6 +86,8 @@ var jumpbuff : bool = false
 var invsbuff : bool = false
 
 
+
+
 func _update_values():
 	jump_velocity = (2 * jump_peak / ascent_time) * -1
 	ascent_gravity = ((-2 * jump_peak) / (ascent_time * ascent_time)) * -1
@@ -140,10 +142,9 @@ func _physics_process(delta: float) -> void:
 	
 	if on_floor:
 		extra_jumps = max_extra_jumps
-		
 		if Input.is_action_just_pressed(down):
 			set_collision_mask_value(3, false)
-			await get_tree().create_timer(0.1).timeout
+			await get_tree().create_timer(0.2).timeout
 			set_collision_mask_value(3, true)
 		is_wall_sliding = false
 	else:
@@ -165,7 +166,7 @@ func _physics_process(delta: float) -> void:
 			velocity.y = wall_slide_speed + (added_speed if on_conveyor else 0.0)
 		
 	if on_conveyor:
-		var speed_across_conveyor = velocity * conveyor_direction
+		var speed_across_conveyor = velocity.x * conveyor_direction
 		if is_on_ceiling():
 			if speed_across_conveyor < CONVEYOR_SPEED:
 				velocity.x -= (CONVEYOR_SPEED - max(speed_across_conveyor, 0)) * conveyor_direction #remember check this later, idk if thisw will work
@@ -177,11 +178,8 @@ func _physics_process(delta: float) -> void:
 	
 	for i in range(get_slide_collision_count()):
 		_handle_contact(get_slide_collision(i))
-		
-	if invsbuff:
-		Sprite.hide()
-	else:
-		Sprite.show()
+
+	animate()
 		
 func _handle_contact(col : KinematicCollision2D):
 	if bounce_enabled and bounce_velocity.length() > 50:
@@ -191,4 +189,8 @@ func _handle_contact(col : KinematicCollision2D):
 		velocity.y = clamp(velocity.y, -limit, limit)
 		bounce_enabled = false
 		
-	
+func animate():
+	if invsbuff:
+		Sprite.hide()
+	else:
+		Sprite.show()

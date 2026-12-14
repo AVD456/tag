@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dtn6n1dm7qwy5"
-path="res://.godot/imported/tilemap_jump.png-95f2873d297dd9741bb0a117ac898ac3.ctex"
+uid="uid://du51p1v45vfb3"
+path="res://.godot/imported/platform_ice.png-140141b64a4f454ef1fcd142bb0b798b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/tilemap_jump.png"
-dest_files=["res://.godot/imported/tilemap_jump.png-95f2873d297dd9741bb0a117ac898ac3.ctex"]
+source_file="res://Assets/Platforms/platform_ice.png"
+dest_files=["res://.godot/imported/platform_ice.png-140141b64a4f454ef1fcd142bb0b798b.ctex"]
 
 [params]
 

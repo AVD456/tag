@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://2341ebls1xg2"
-path="res://.godot/imported/tilemap_speed.png-0c155b2374ab145e57771bdc6f10ddc7.ctex"
+uid="uid://dhiyr1thw17ih"
+path="res://.godot/imported/platform_bounce.png-735e4878b3fc6f638b5685a17bffa022.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/tilemap_speed.png"
-dest_files=["res://.godot/imported/tilemap_speed.png-0c155b2374ab145e57771bdc6f10ddc7.ctex"]
+source_file="res://Assets/Platforms/platform_bounce.png"
+dest_files=["res://.godot/imported/platform_bounce.png-735e4878b3fc6f638b5685a17bffa022.ctex"]
 
 [params]
 

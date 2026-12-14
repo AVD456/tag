@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://du51p1v45vfb3"
-path="res://.godot/imported/tilemap_ice.png-9a3e09846b4d250b0d5b9cb1bc342656.ctex"
+uid="uid://dn0bwunbmross"
+path="res://.godot/imported/platform_timed.png-e1c4dcb9f84b08809e4f113d8ad8a784.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/tilemap_ice.png"
-dest_files=["res://.godot/imported/tilemap_ice.png-9a3e09846b4d250b0d5b9cb1bc342656.ctex"]
+source_file="res://Assets/Platforms/platform_timed.png"
+dest_files=["res://.godot/imported/platform_timed.png-e1c4dcb9f84b08809e4f113d8ad8a784.ctex"]
 
 [params]
 

@@ -1,12 +1,17 @@
-[gd_scene format=3 uid="uid://bagc5dudb0ck3"]
+[gd_scene format=4 uid="uid://bagc5dudb0ck3"]
 
 [ext_resource type="PackedScene" uid="uid://lapj87msbk7" path="res://player.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://cio0tl51brtua" path="res://platform.tscn" id="2_0xm2m"]
+[ext_resource type="Script" uid="uid://bm8okw260tjyq" path="res://platform.gd" id="3_1bvp3"]
+[ext_resource type="TileSet" uid="uid://b4dghjel3k16t" path="res://Tilesets/tileset_speed.tres" id="4_lquwl"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xh1fs"]
 
 [node name="main" type="Node2D" unique_id=2052939719]
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=577898912]
+collision_layer = 2
+collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1691003506]
 position = Vector2(646.00006, 633)
@@ -21,13 +26,13 @@ scale = Vector2(-95.72268, 0.8749837)
 shape = SubResource("RectangleShape2D_xh1fs")
 
 [node name="CollisionShape2D5" type="CollisionShape2D" parent="StaticBody2D" unique_id=511114233]
-position = Vector2(-412.99982, 491)
+position = Vector2(1046.9998, 457.00003)
 rotation = 3.1353633
 scale = Vector2(-95.72268, 0.8749837)
 shape = SubResource("RectangleShape2D_xh1fs")
 
 [node name="CollisionShape2D6" type="CollisionShape2D" parent="StaticBody2D" unique_id=2015721520]
-position = Vector2(-691, 252.00003)
+position = Vector2(-672.00006, 400)
 rotation = 3.1353633
 scale = Vector2(-95.72268, 0.8749837)
 shape = SubResource("RectangleShape2D_xh1fs")
@@ -46,7 +51,71 @@ shape = SubResource("RectangleShape2D_xh1fs")
 
 [node name="Player" parent="." unique_id=851851284 instance=ExtResource("1_ig7tw")]
 position = Vector2(642, 308)
-up = "u1"
-down = "d1"
-left = "l1"
-right = "r1"
+
+[node name="Platform" parent="." unique_id=28532269 instance=ExtResource("2_0xm2m")]
+position = Vector2(975, 126)
+
+[node name="Platform2" type="AnimatableBody2D" parent="." unique_id=401547304]
+position = Vector2(803, 160)
+collision_layer = 6
+collision_mask = 0
+script = ExtResource("3_1bvp3")
+
+[node name="Effectbox" type="Area2D" parent="Platform2" unique_id=1208848070]
+position = Vector2(24, 30)
+
+[node name="Effectbox_Collider" type="CollisionPolygon2D" parent="Platform2/Effectbox" unique_id=1827169845]
+position = Vector2(-20, -24)
+polygon = PackedVector2Array(44, -70, 76, -70, 76, 58, 44, 58)
+
+[node name="Collisionbox" type="CollisionPolygon2D" parent="Platform2" unique_id=824090362]
+polygon = PackedVector2Array(48, -64, 80, -64, 80, 64, 48, 64)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Platform2" unique_id=1219236119]
+
+[node name="Timed" type="Timer" parent="Platform2" unique_id=1922223346]
+
+[node name="Tilemap" type="TileMapLayer" parent="Platform2" unique_id=631976538]
+tile_map_data = PackedByteArray("AAADAP3/AQAGAAIAAAADAP7/AQAGAAIAAAADAP//AQAGAAIAAAADAAAAAQAGAAIAAAADAAEAAQAGAAIAAAADAAIAAQAGAAIAAAAEAP3/AQADAAIAAAAEAP7/AQADAAIAAAAEAP//AQADAAIAAAAEAAAAAQADAAIAAAAEAAEAAQADAAIAAAAEAAIAAQADAAIAAAADAPz/AQABAAEAAAAEAPz/AQADAAEAAAADAAMAAQABAAMAAAAEAAMAAQADAAMAAAA=")
+tile_set = ExtResource("4_lquwl")
+
+[node name="TilemapDetails" type="TileMapLayer" parent="Platform2" unique_id=1624639225]
+tile_map_data = PackedByteArray("AAADAAMAAQAFAAAAAGADAAIAAQAFAAAAAGADAAEAAQAFAAAAAGADAAAAAQAFAAAAAGADAP//AQAFAAAAAGADAP7/AQAFAAAAAGADAP3/AQAFAAAAAGADAPz/AQAFAAAAAGAEAAMAAQAFAAAAAGAEAAIAAQAFAAAAAGAEAAEAAQAFAAAAAGAEAAAAAQAFAAAAAGAEAP//AQAFAAAAAGAEAP7/AQAFAAAAAGAEAP3/AQAFAAAAAGAEAPz/AQAFAAAAAGA=")
+tile_set = ExtResource("4_lquwl")
+
+[node name="Platform3" type="AnimatableBody2D" parent="." unique_id=1550741689]
+position = Vector2(898, 386)
+collision_layer = 6
+collision_mask = 0
+script = ExtResource("3_1bvp3")
+
+[node name="Effectbox" type="Area2D" parent="Platform3" unique_id=913328811]
+
+[node name="Effectbox_Collider" type="CollisionPolygon2D" parent="Platform3/Effectbox" unique_id=1400130323]
+polygon = PackedVector2Array(0, -16, 176, -16, 177, 32, 0, 32)
+
+[node name="Collisionbox" type="CollisionPolygon2D" parent="Platform3" unique_id=1631851518]
+polygon = PackedVector2Array(0, -16, 176, -16, 176, 32, 0, 32)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Platform3" unique_id=1466366979]
+
+[node name="Timed" type="Timer" parent="Platform3" unique_id=1301198587]
+
+[node name="Tilemap" type="TileMapLayer" parent="Platform3" unique_id=1641207296]
+tile_map_data = PackedByteArray("AAAAAAAAAQABAAIAAAABAAAAAQACAAIAAAACAAAAAQACAAIAAAADAAAAAQACAAIAAAAEAAAAAQACAAIAAAAFAAAAAQACAAIAAAAGAAAAAQACAAIAAAAHAAAAAQACAAIAAAAJAAAAAQACAAIAAAAKAAAAAQADAAIAAAABAP//AQACAAEAAAACAP//AQACAAEAAAADAP//AQACAAEAAAAEAP//AQACAAEAAAAFAP//AQACAAEAAAAGAP//AQACAAEAAAAHAP//AQACAAEAAAAIAP//AQACAAEAAAAJAP//AQACAAEAAAABAAEAAQACAAMAAAACAAEAAQACAAMAAAADAAEAAQACAAMAAAAEAAEAAQACAAMAAAAFAAEAAQACAAMAAAAGAAEAAQACAAMAAAAJAAEAAQACAAMAAAAAAAEAAQABAAMAAAAAAP//AQABAAEAAAAIAAAAAQACAAIAAAAIAAEAAQACAAMAAAAHAAEAAQACAAMAAAAKAP//AQADAAEAAAAKAAEAAQADAAMAAAA=")
+tile_set = ExtResource("4_lquwl")
+
+[node name="TilemapDetails" type="TileMapLayer" parent="Platform3" unique_id=898170491]
+tile_map_data = PackedByteArray("AAABAAAAAQAEAAAAAAAJAAAAAQAEAAAAAAACAAAAAQAFAAAAAAADAAAAAQAFAAAAAAAEAAAAAQAFAAAAAAAFAAAAAQAFAAAAAAAGAAAAAQAFAAAAAAAHAAAAAQAFAAAAAAAIAAAAAQAFAAAAAAA=")
+tile_set = ExtResource("4_lquwl")
+
+[node name="Platform4" parent="." unique_id=834322404 instance=ExtResource("2_0xm2m")]
+position = Vector2(555, 421)
+
+[node name="Platform5" parent="." unique_id=694964757 instance=ExtResource("2_0xm2m")]
+position = Vector2(384, 307)
+
+[connection signal="area_exited" from="Platform2/Effectbox" to="Platform2" method="_on_effectbox_area_exited"]
+[connection signal="timeout" from="Platform2/Timed" to="Platform2" method="_on_timer_timeout"]
+[connection signal="area_exited" from="Platform3/Effectbox" to="Platform3" method="_on_effectbox_area_exited"]
+[connection signal="timeout" from="Platform3/Timed" to="Platform3" method="_on_timer_timeout"]

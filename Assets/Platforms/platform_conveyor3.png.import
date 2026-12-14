@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dn0bwunbmross"
-path="res://.godot/imported/tilemap_timed.png-d55980ab3e831e1a33b6dc7b35fc3c4a.ctex"
+uid="uid://memf3pey2cyo"
+path="res://.godot/imported/platform_conveyor3.png-376282674c46e496deb55327007cdf5c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/tilemap_timed.png"
-dest_files=["res://.godot/imported/tilemap_timed.png-d55980ab3e831e1a33b6dc7b35fc3c4a.ctex"]
+source_file="res://Assets/Platforms/platform_conveyor3.png"
+dest_files=["res://.godot/imported/platform_conveyor3.png-376282674c46e496deb55327007cdf5c.ctex"]
 
 [params]
 
